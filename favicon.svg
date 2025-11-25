@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="cubeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00F5FF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00E676;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFC400;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100" height="100" fill="#1A1A2E"/>
+  
+  <!-- Low-poly cube (isometric view) -->
+  <!-- Front face -->
+  <polygon points="30,50 50,35 70,50 50,65" fill="url(#cubeGradient)" opacity="0.8" filter="url(#glow)"/>
+  
+  <!-- Top face -->
+  <polygon points="50,35 70,50 70,70 50,55" fill="#00F5FF" opacity="0.6" filter="url(#glow)"/>
+  
+  <!-- Right face -->
+  <polygon points="70,50 70,70 50,65 50,55" fill="#00E676" opacity="0.6" filter="url(#glow)"/>
+  
+  <!-- Edges -->
+  <line x1="30" y1="50" x2="50" y2="35" stroke="#00F5FF" stroke-width="1.5" filter="url(#glow)"/>
+  <line x1="50" y1="35" x2="70" y2="50" stroke="#00F5FF" stroke-width="1.5" filter="url(#glow)"/>
+  <line x1="70" y1="50" x2="50" y2="65" stroke="#00F5FF" stroke-width="1.5" filter="url(#glow)"/>
+  <line x1="50" y1="65" x2="30" y2="50" stroke="#00F5FF" stroke-width="1.5" filter="url(#glow)"/>
+  <line x1="50" y1="35" x2="50" y2="55" stroke="#00F5FF" stroke-width="1.5" filter="url(#glow)"/>
+  <line x1="70" y1="50" x2="70" y2="70" stroke="#00F5FF" stroke-width="1.5" filter="url(#glow)"/>
+  <line x1="70" y1="70" x2="50" y2="55" stroke="#00F5FF" stroke-width="1.5" filter="url(#glow)"/>
+  <line x1="50" y1="55" x2="50" y2="65" stroke="#00F5FF" stroke-width="1.5" filter="url(#glow)"/>
+  
+  <!-- Animation hint (floating effect) -->
+  <animateTransform
+    attributeName="transform"
+    type="translate"
+    values="0,0; 0,-2; 0,0"
+    dur="3s"
+    repeatCount="indefinite"/>
+</svg>
+
